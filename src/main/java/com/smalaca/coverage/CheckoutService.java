@@ -22,6 +22,10 @@ public class CheckoutService {
      * All values are rounded to 2 decimals using HALF_UP.
      */
     public BigDecimal calculateTotal(CheckoutRequest request) {
+        if (request.items() == null || request.items().isEmpty()) {
+            return BigDecimal.ZERO;
+        }
+
         BigDecimal subtotal = subtotalCalculator.calculate(request.items());
         BigDecimal discountRate = discountPolicy.discountRate(request.vipCustomer(), request.couponCode());
         BigDecimal discount = subtotal.multiply(discountRate);

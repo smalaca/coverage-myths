@@ -13,7 +13,6 @@ public class ShippingPolicy {
         BigDecimal threshold = domestic ? DOMESTIC_FREE_THRESHOLD : INTERNATIONAL_FREE_THRESHOLD;
         BigDecimal flat = domestic ? DOMESTIC_FLAT : INTERNATIONAL_FLAT;
 
-        // taxableAmount == null -> this is impossible to be true
         if (taxableAmount == null || taxableAmount.compareTo(threshold) >= 0) {
             return BigDecimal.ZERO;
         }
